@@ -1,0 +1,15 @@
+# Perfil do navegador (cookies, logins, sessão gov.br) - nunca enviar
+perfil_navegador/
+
+# Marcador local de instalação
+.instalado
+
+# Planilha, contratos e backups
+*.xlsx
+*.xls
+*.pdf
+backups/
+
+# Python
+__pycache__/
+*.pyc

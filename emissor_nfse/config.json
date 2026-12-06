@@ -1,0 +1,50 @@
+{
+  "_leia": "Arquivo de configuracao. Edite com o Bloco de Notas. Depois de salvar, reinicie o programa (feche a janela preta e abra o iniciar.bat de novo).",
+
+  "planilha": "../Controle de notas 2026.xlsx",
+  "aba": "Sheet1",
+  "status_para_emitir": "Emitir",
+  "status_depois_de_emitir": "Emitida",
+
+  "porta": 8765,
+  "acesso_pela_rede_local": false,
+
+  "url_emissor": "https://www.nfse.gov.br/EmissorNacional",
+  "minutos_para_fazer_login": 5,
+
+  "data_competencia": "fim_do_periodo",
+
+  "descricao_modelo": "{Produto} - Contrato SEBRAE {Contrato} - Periodo: {Período} - Carga horaria: {Hrs} - Local: {Local} ({Tipo}). Dados bancarios: {Extra}",
+
+  "servicos": {
+    "Consultoria": {
+      "codigo_tributacao_nacional": "17.01.01",
+      "nbs": "",
+      "_obs": "CONFIRMAR com o contador o codigo e o NBS"
+    },
+    "Instrutoria": {
+      "codigo_tributacao_nacional": "08.02.01",
+      "nbs": "",
+      "_obs": "CONFIRMAR com o contador o codigo e o NBS"
+    }
+  },
+
+  "_passos_leia": "Sequencia de telas do Emissor Nacional. 'rotulo' e o texto que aparece ao lado do campo no site. Se o site mudar ou algum campo nao for encontrado, ajuste so o rotulo aqui. Tipos: texto, autocompletar, clicar, aguardar_usuario.",
+  "passos": [
+    {"tipo": "clicar", "rotulo": ["Emitir NFS-e", "Nova NFS-e", "Emissão completa"], "obs": "abre o formulario de emissao"},
+
+    {"tipo": "texto", "rotulo": ["Data de Competência", "Data de competência", "Competência"], "valor": "{data_competencia}"},
+    {"tipo": "texto", "rotulo": ["CPF/CNPJ", "CNPJ/CPF", "CNPJ"], "dentro_de": ["Tomador do Serviço", "Tomador"], "valor": "{CNPJ_numeros}", "tecla_final": "Tab"},
+    {"tipo": "clicar", "rotulo": ["Avançar"]},
+
+    {"tipo": "autocompletar", "rotulo": ["Município", "Local da Prestação", "Município de prestação"], "valor": "{Local}"},
+    {"tipo": "autocompletar", "rotulo": ["Código de Tributação Nacional", "Código de tributação nacional"], "valor": "{codigo_tributacao_nacional}"},
+    {"tipo": "autocompletar", "rotulo": ["NBS", "Código NBS"], "valor": "{nbs}", "opcional": true},
+    {"tipo": "texto", "rotulo": ["Descrição do Serviço", "Descrição do serviço", "Discriminação do serviço"], "valor": "{descricao}"},
+    {"tipo": "clicar", "rotulo": ["Avançar"]},
+
+    {"tipo": "texto", "rotulo": ["Valor do Serviço", "Valor do serviço prestado", "Valor do serviço"], "valor": "{valor_br}"},
+
+    {"tipo": "aguardar_usuario", "obs": "Confira tributacao (ISSQN/IBS/CBS), avance e clique em Emitir NFS-e voce mesmo."}
+  ]
+}

@@ -1,0 +1,38 @@
+EMISSOR NFS-e - PREENCHIMENTO AUTOMATICO
+=========================================
+
+O QUE FAZ
+- Abre uma pagina no seu navegador (http://localhost:8765) com as notas da planilha
+  "Controle de notas 2026.xlsx" que estao com status "Emitir".
+- Mostra os dados que vao para a nota e os PDFs da pasta com o numero do contrato.
+- No botao "Preencher no Emissor", abre o Emissor Nacional (nfse.gov.br), espera voce
+  fazer o login no gov.br e preenche: data de competencia, CNPJ do tomador, municipio,
+  codigo de tributacao, descricao e valor.
+- O programa NUNCA clica em "Emitir NFS-e". Quem confere e emite e voce.
+- Depois de emitir, o botao "Marcar como emitida" muda o status na planilha
+  (e guarda uma copia de seguranca na pasta "backups").
+
+PRIMEIRO USO (uma vez so)
+1. Instale o Python: https://www.python.org/downloads/
+   IMPORTANTE: na primeira tela do instalador, marque "Add Python to PATH".
+2. De dois cliques em "iniciar.bat". Na primeira vez ele instala os componentes
+   (demora alguns minutos).
+
+USO NORMAL
+1. Dois cliques em "iniciar.bat" (abre uma janela preta: deixe aberta).
+2. A pagina abre sozinha. Clique em "Preencher no Emissor" na nota desejada.
+3. Faca o login no gov.br na janela que abrir (o login fica salvo para as proximas vezes).
+4. Acompanhe o quadro "Andamento". Confira tudo no site, ajuste o que for preciso
+   (tributacao ISSQN/IBS/CBS) e clique em "Emitir NFS-e".
+5. Feche a planilha no Excel e clique em "Marcar como emitida".
+
+AJUSTES (arquivo config.json, abrir com Bloco de Notas)
+- "servicos": codigo de tributacao nacional e NBS de Consultoria e Instrutoria.
+  CONFIRME esses codigos com o seu contador antes de usar.
+- "descricao_modelo": texto da descricao da nota. Os nomes entre { } sao as colunas
+  da planilha. Se a coluna "Descrição do Serviço" estiver preenchida, ela e usada no lugar.
+- "data_competencia": fim_do_periodo, inicio_do_periodo ou hoje.
+- "passos": nomes dos campos como aparecem no site. Se o quadro "Andamento" disser
+  "nao achei 'X'", ajuste o nome do campo aqui (ou me mande o print da tela).
+- "acesso_pela_rede_local": true deixa abrir a pagina de outro computador da rede
+  (http://IP-deste-PC:8765). O navegador do Emissor abre sempre NESTE computador.

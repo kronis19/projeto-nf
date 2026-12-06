@@ -12,3 +12,9 @@ O Claude preenche a nota; **o usuário faz o login e clica em "Emitir"**.
 
 - **carta-contrato** – lê a Carta Contrato e lança o contrato na planilha "Controle de notas".
 - **relatorio-atividades-sgf** – gera o Relatório de Atividades SGF do atendimento.
+
+## Programa `emissor_nfse`
+
+Pasta [`emissor_nfse/`](emissor_nfse) – programa local (Flask + Playwright) que lista as notas com status "Emitir" na planilha e preenche o Emissor Nacional. O usuário faz o login e clica em "Emitir". Instruções de uso em [`emissor_nfse/LEIA-ME.txt`](emissor_nfse/LEIA-ME.txt).
+
+Não ficam no repositório (ver `.gitignore`): a planilha "Controle de notas", as Cartas Contrato (PDF), os backups e a pasta `perfil_navegador` (sessão do navegador com login).
