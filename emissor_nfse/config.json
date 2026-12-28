@@ -29,6 +29,21 @@
     }
   },
 
+  "_api_nacional_leia": "Usado so pelo api_nacional.py (emissao pela API, hoje so na producao restrita = notas de teste). Campos em branco precisam ser preenchidos; os marcados com o contador NAO devem ser chutados. municipios_ibge liga o texto da coluna Local ao codigo IBGE de 7 digitos, ex.: {\"Cabo Frio\": \"<codigo IBGE>\"}. op_simp_nac: 1 nao optante, 2 MEI, 3 ME/EPP. Senha e certificado NUNCA vao aqui.",
+  "api_nacional": {
+    "prestador_cnpj": "",
+    "prestador_inscricao_municipal": "",
+    "prestador_codigo_municipio_ibge": "",
+    "op_simp_nac": "",
+    "reg_ap_trib_sn": "",
+    "reg_esp_trib": "0",
+    "p_tot_trib_sn": "",
+    "iss_retido_pelo_tomador": false,
+    "tomador_nome": "",
+    "serie": "900",
+    "municipios_ibge": {}
+  },
+
   "_passos_leia": "Sequencia de telas do Emissor Nacional. 'rotulo' e o texto que aparece ao lado do campo no site. Se o site mudar ou algum campo nao for encontrado, ajuste so o rotulo aqui. Tipos: texto, autocompletar, clicar, aguardar_usuario.",
   "passos": [
     {"tipo": "clicar", "rotulo": ["Emitir NFS-e", "Nova NFS-e", "Emissão completa"], "obs": "abre o formulario de emissao"},

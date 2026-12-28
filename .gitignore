@@ -13,3 +13,9 @@ backups/
 # Python
 __pycache__/
 *.pyc
+
+# Certificado digital e chaves - nunca enviar
+*.pfx
+*.p12
+*.pem
+*.key

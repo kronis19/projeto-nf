@@ -17,4 +17,8 @@ O Claude preenche a nota; **o usuário faz o login e clica em "Emitir"**.
 
 Pasta [`emissor_nfse/`](emissor_nfse) – programa local (Flask + Playwright) que lista as notas com status "Emitir" na planilha e preenche o Emissor Nacional. O usuário faz o login e clica em "Emitir". Instruções de uso em [`emissor_nfse/LEIA-ME.txt`](emissor_nfse/LEIA-ME.txt).
 
-Não ficam no repositório (ver `.gitignore`): a planilha "Controle de notas", as Cartas Contrato (PDF), os backups e a pasta `perfil_navegador` (sessão do navegador com login).
+### Emissão pela API nacional (em teste)
+
+`emissor_nfse/api_nacional.py` monta a nota (DPS) a partir da mesma planilha, assina com o certificado A1 e envia para a **produção restrita** do Emissor Nacional (ambiente de testes). O certificado e a senha nunca ficam no repositório. Uso e pendências em [`emissor_nfse/LEIA-ME.txt`](emissor_nfse/LEIA-ME.txt).
+
+Não ficam no repositório (ver `.gitignore`): a planilha "Controle de notas", as Cartas Contrato (PDF), os backups e a pasta `perfil_navegador` (sessão do navegador com login) e arquivos de certificado (`.pfx`, `.p12`, `.pem`, `.key`).

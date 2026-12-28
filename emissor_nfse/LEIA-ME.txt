@@ -36,3 +36,29 @@ AJUSTES (arquivo config.json, abrir com Bloco de Notas)
   "nao achei 'X'", ajuste o nome do campo aqui (ou me mande o print da tela).
 - "acesso_pela_rede_local": true deixa abrir a pagina de outro computador da rede
   (http://IP-deste-PC:8765). O navegador do Emissor abre sempre NESTE computador.
+
+EMISSAO PELA API NACIONAL (EM TESTE - so PRODUCAO RESTRITA)
+- O arquivo api_nacional.py emite sem navegador, direto pela API do Emissor Nacional.
+  Por enquanto ele so envia para a PRODUCAO RESTRITA (ambiente de testes do governo):
+  a nota de la NAO vale como nota fiscal.
+- O robo de navegador (iniciar.bat) continua igual.
+
+  1. Instalar uma vez:  python -m pip install -r requirements-api.txt
+  2. Preencher no config.json o bloco "api_nacional" (CNPJ da empresa, codigo IBGE do
+     municipio, regime do Simples, nome do tomador, codigos IBGE dos locais).
+     O regime, o percentual de tributos e os codigos de servico/NBS: CONFIRMAR com o contador.
+  3. Conferir o XML sem certificado (abrir o Prompt de Comando na pasta emissor_nfse):
+        python api_nacional.py --linha 5 --numero 1
+     Se faltar algo, ele lista o que falta e nao monta a nota.
+  4. Com o certificado A1 (.pfx), no mesmo Prompt de Comando:
+        set NFSE_CERT_PFX=C:\caminho\do\certificado.pfx
+        python api_nacional.py --linha 5 --numero 1 --enviar
+     A senha do certificado e pedida na hora (nao aparece na tela).
+     Use um --numero novo a cada envio (nao pode repetir na mesma serie).
+
+- NUNCA coloque o certificado (.pfx/.p12) ou a senha dentro desta pasta do GitHub.
+  O .gitignore ja bloqueia esses arquivos, mas guarde o certificado fora da pasta.
+- Testes (nao precisam de certificado nem internet):
+        python -m unittest test_api_nacional -v
+  Se descompactar os esquemas oficiais (XSD) da producao restrita do site gov.br/nfse
+  na pasta emissor_nfse\xsd, os testes tambem validam o XML contra eles.
